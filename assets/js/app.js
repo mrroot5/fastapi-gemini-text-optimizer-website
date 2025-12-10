@@ -1,5 +1,4 @@
-// const API_URL = 'https://fastapi-gemini-text-optimizer-397905722730.europe-west1.run.app';
-const API_URL = 'http://localhost:8000';
+const API_URL = 'https://fastapi-gemini-text-optimizer-397905722730.europe-west1.run.app';
 const QUERY_TOKEN = 'kleenex2';
 const HEADER_TOKEN = 'tactics4-appetite3-rundown4-primate8';
 
