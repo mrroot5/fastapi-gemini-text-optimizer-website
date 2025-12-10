@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketable text - Convert Technical Copy to Marketing Magic</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Marketable text</h1>
+            <p class="subtitle">Convert technical jargon into compelling marketing copy</p>
+            <div class="status-indicator">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Checking server status...</span>
+            </div>
+        </header>
+
+        <div class="main-grid">
+            <div class="card">
+                <h2>📝 Input</h2>
+                <form id="transformForm">
+                    <div class="form-group">
+                        <label for="title">Product Title</label>
+                        <input type="text" id="title" value="Advanced Whey Protein Isolate Formula" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Technical Description</label>
+                        <textarea id="description" required>
+Our proprietary WPI blend features 25g of rapidly absorbed complete amino acid profile with enhanced bioavailability
+through CFM and ultra-filtration processes. Contains all 9 EAAs including 5.5g BCAA (2:1:1 ratio
+L-leucine:L-isoleucine:L-valine) optimized for MPS stimulation. Fortified with digestive enzymes (protease, lactase,
+lipase) to minimize GI distress and maximize protein synthesis efficiency. Zero artificial sweeteners, utilizing natural
+stevia leaf extract and monk fruit. NSF certified for competitive athletes.
+                        </textarea>
+                    </div>
+                    <button type="submit" id="submitBtn">Transform Product ✨</button>
+                </form>
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <span>AI is working its magic...</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>✨ Results</h2>
+                <div class="alert" id="alert"></div>
+
+                <div class="result-section" id="results">
+                    <div class="result-item">
+                        <h3>Transformed Title</h3>
+                        <p id="transformedTitle"></p>
+                    </div>
+                    <div class="result-item">
+                        <h3>Transformed Description</h3>
+                        <p id="transformedDescription"></p>
+                    </div>
+                </div>
+
+                <div id="placeholder" style="text-align: center; color: var(--text-muted); padding: 3rem 1rem;">
+                    <p>Your transformed content will appear here</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="how-it-works">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Input</h3>
+                    <p>Enter your product's technical title and description with all the jargon and specifications</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Transform</h3>
+                    <p>Our Gemini AI analyzes and converts technical language into consumer-friendly marketing copy</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Deploy</h3>
+                    <p>Use the transformed, benefit-focused content in your marketing materials immediately</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Powered by Google Gemini AI | Transforming Technical Specs into Marketing Gold</p>
+        </footer>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>
