@@ -1,4 +1,4 @@
-const API_URL = 'https://fastapi-gemini-text-optimizer-397905722730.europe-west1.run.app';
+const API_URL = 'http://localhost:8000';
 const QUERY_TOKEN = 'kleenex2';
 const HEADER_TOKEN = 'tactics4-appetite3-rundown4-primate8';
 
@@ -8,39 +8,39 @@ var SERVER_ONLINE = false;
 async function wakeUpServer() {
     const statusDot = document.getElementById('statusDot');
     const statusText = document.getElementById('statusText');
+    const maxRetries = 10;
+    let retryInterval = 5000; // 5 seconds
 
-    try {
-        const response = await fetch(`${API_URL}/health?token=${QUERY_TOKEN}`, {
-            method: 'GET',
-            headers: { 'x-token': HEADER_TOKEN }
-        });
+    async function attemptHealthCheck(retryCount = 0) {
+        try {
+            const response = await fetch(`${API_URL}/health`, {
+                method: 'GET',
+                headers: { 'x-token': HEADER_TOKEN }
+            });
 
-        if (response.ok) {
-            statusDot.classList.add('ready');
-            statusText.textContent = 'Server ready';
-        } else {
-            throw new Error('Server not responding');
-        }
-    } catch (error) {
-        statusDot.classList.add('error');
-        statusText.textContent = 'Server offline - waking up...';
-
-        // FIXME Remove status management, just do the call
-
-        // Retry after delay if initial check fails
-        setTimeout(async () => {
-            try {
-                await fetch(`${API_URL}/health?token=${QUERY_TOKEN}`, {
-                    headers: { 'x-token': HEADER_TOKEN }
-                });
+            if (response.ok) {
                 statusDot.classList.remove('error');
                 statusDot.classList.add('ready');
                 statusText.textContent = 'Server ready';
-            } catch (e) {
+                return true;
+            } else {
+                throw new Error('Server not responding');
+            }
+        } catch (error) {
+            if (retryCount < maxRetries) {
+                statusDot.classList.add('error');
+                statusText.textContent = `Server offline - waking up... (Retry ${retryCount + 1}/${maxRetries})`;
+
+                // Retry after delay
+                setTimeout(() => attemptHealthCheck(retryCount + 1), retryInterval);
+            } else {
+                statusDot.classList.add('error');
                 statusText.textContent = 'Server unavailable';
             }
-        }, 5000);
+        }
     }
+
+    attemptHealthCheck();
 }
 
 function showAlert(message, type) {
